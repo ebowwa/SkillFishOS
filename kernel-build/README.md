@@ -32,7 +32,7 @@ Build host: AMD BC-250 (Debian). Tool: https://github.com/Frogging-Family/linux-
 `userpatches/` is not the only set in here, and picking the wrong one gives a
 kernel that boots and is not the one we ship. What each directory is:
 
-- **`userpatches-350/` — the current recipe.** 49 patches; this is what builds
+- **`userpatches-350/` — the current recipe.** 50 patches; this is what builds
   `7.4-skillfishos`. (It built the 7.2 series before; 7.3.4 needed 0207/0208
   rewritten and 0212 added; 7.3.7 needed 0131 rebased and gained 0133; 7.3.8 takes the same series unchanged; 7.4 needed 0113 and 0123 reworked and
   0203 regenerated, dropped 0133 and 0313, which are upstream, and gained 0134.) The numbering says where
@@ -53,6 +53,13 @@ kernel that boots and is not the one we ship. What each directory is:
     applies after Ariel's.
   - `0300` — gpu_busy_percent for gfx1013, see below.
   - `0310-0312` — our ccp/PSP fixes.
+  - `0320` — guard the BC-250 `ForceGfxFreq` ppt path behind
+    `amdgpu.bc250_allow_force_sclk=1`: through sysfs (`amdgpu_force_sclk`
+    min == max, or a HIGH/LOW forced performance level) the message does
+    not return on PMFW 88.6.0 and wedges the APU. The V/F governor's raw
+    SMU debugfs channel is a different path and is not guarded. Not yet
+    build-tested on the 7.4 series or re-tested on hardware — see the
+    patch header.
 - **`userpatches/`** — the legacy 16-patch set that built the published 7.2.0
   and 7.2.2 kernels. Kept because it documents what users currently get from
   the APT archive.
